@@ -28,3 +28,19 @@ body {
 .todo-list {
   padding-left: 1.25rem;
 }
+
+.todo-item {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.todo-item h3 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.todo-item p {
+  margin: 0.25rem 0 0;
+}
