@@ -44,15 +44,14 @@ const Home = () => {
         <p>Add a task, then keep track of it below.</p>
       </header>
 
-      <section aria-labelledby="new-todo-heading" className="panel">
-        <h2 id="new-todo-heading">New todo</h2>
+      <section className="panel">
+        <h2>New todo</h2>
 
         <form className="todo-form" onSubmit={handleSubmit}>
           <div className="field-group">
             <label htmlFor="todo-title">Title</label>
             <input
               id="todo-title"
-              name="title"
               type="text"
               placeholder="What needs doing?"
               value={title}
@@ -64,7 +63,6 @@ const Home = () => {
             <label htmlFor="todo-description">Description</label>
             <textarea
               id="todo-description"
-              name="description"
               rows={4}
               placeholder="Add a little detail..."
               value={description}
@@ -78,8 +76,8 @@ const Home = () => {
         </form>
       </section>
 
-      <section aria-labelledby="todo-list-heading" className="panel">
-        <h2 id="todo-list-heading">Your todos</h2>
+      <section className="panel">
+        <h2>Your todos</h2>
 
         {newestFirst.length === 0 ? (
           <p>No todos yet. Add your first one above.</p>
