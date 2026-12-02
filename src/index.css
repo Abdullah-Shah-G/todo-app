@@ -1,0 +1,30 @@
+body {
+  margin: 0;
+}
+
+.page {
+  max-width: 44rem;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+}
+
+.todo-form {
+  display: grid;
+  gap: 1rem;
+  max-width: 32rem;
+}
+
+.field-group {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.field-group input,
+.field-group textarea {
+  width: 100%;
+  font: inherit;
+}
+
+.todo-list {
+  padding-left: 1.25rem;
+}
