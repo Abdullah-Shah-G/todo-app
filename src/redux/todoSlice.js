@@ -21,7 +21,7 @@ export const todoSlice = createSlice({
     addTodo: (state, action) => {
       state.todos.push(action.payload)
       localStorage.setItem('todos', JSON.stringify(state.todos))
-      toast.success('Todo added')
+      toast.success('Todo added', { icon: '✅' })
     },
     updateTodo: (state, action) => {
       const todo = action.payload
@@ -29,7 +29,7 @@ export const todoSlice = createSlice({
       if (index >= 0) {
         state.todos[index] = todo
         localStorage.setItem('todos', JSON.stringify(state.todos))
-        toast.success('Todo updated')
+        toast.success('Todo updated', { icon: '✅' })
       }
     },
     removeTodo: (state, action) => {
@@ -38,7 +38,7 @@ export const todoSlice = createSlice({
       if (index >= 0) {
         state.todos.splice(index, 1)
         localStorage.setItem('todos', JSON.stringify(state.todos))
-        toast.success('Todo deleted')
+        toast.success('Todo deleted', { icon: '🗑️' })
       }
     },
   },
