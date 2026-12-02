@@ -23,6 +23,15 @@ export const todoSlice = createSlice({
       localStorage.setItem('todos', JSON.stringify(state.todos))
       toast.success('Todo added')
     },
+    updateTodo: (state, action) => {
+      const todo = action.payload
+      const index = state.todos.findIndex((item) => item._id === todo._id)
+      if (index >= 0) {
+        state.todos[index] = todo
+        localStorage.setItem('todos', JSON.stringify(state.todos))
+        toast.success('Todo updated')
+      }
+    },
     removeTodo: (state, action) => {
       const todoId = action.payload
       const index = state.todos.findIndex((item) => item._id === todoId)
@@ -35,6 +44,6 @@ export const todoSlice = createSlice({
   },
 })
 
-export const { addTodo, removeTodo } = todoSlice.actions
+export const { addTodo, updateTodo, removeTodo } = todoSlice.actions
 
 export default todoSlice.reducer
