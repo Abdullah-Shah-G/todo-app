@@ -44,3 +44,9 @@ body {
 .todo-item p {
   margin: 0.25rem 0 0;
 }
+
+.form-actions,
+.todo-actions {
+  display: flex;
+  gap: 0.5rem;
+}

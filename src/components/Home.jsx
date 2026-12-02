@@ -1,15 +1,13 @@
 import { useState } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
-import { addTodo, removeTodo } from '../redux/todoSlice'
+import { addTodo, removeTodo, updateTodo } from '../redux/todoSlice'
 
-const Home = () => {
+const TodoEditor = ({ todo, onDone }) => {
   const dispatch = useDispatch()
-  const todos = useSelector((state) => state.todo.todos)
-  const [title, setTitle] = useState('')
-  const [description, setDescription] = useState('')
-
+  const [title, setTitle] = useState(todo?.title ?? '')
+  const [description, setDescription] = useState(todo?.description ?? '')
+  const isEditing = Boolean(todo)
   const canSave = title.trim().length > 0
-  const newestFirst = todos.slice().reverse()
 
   function handleSubmit(event) {
     event.preventDefault()
@@ -18,21 +16,87 @@ const Home = () => {
       return
     }
 
-    dispatch(
-      addTodo({
-        _id: Date.now().toString(36),
-        title: title.trim(),
-        description: description.trim(),
-        createdAt: new Date().toISOString(),
-      }),
-    )
+    if (todo) {
+      dispatch(
+        updateTodo({
+          ...todo,
+          title: title.trim(),
+          description: description.trim(),
+        }),
+      )
+    } else {
+      dispatch(
+        addTodo({
+          _id: Date.now().toString(36),
+          title: title.trim(),
+          description: description.trim(),
+          createdAt: new Date().toISOString(),
+        }),
+      )
+    }
 
     setTitle('')
     setDescription('')
+    onDone()
   }
+
+  return (
+    <section className="panel">
+      <h2>{isEditing ? 'Edit todo' : 'New todo'}</h2>
+
+      <form className="todo-form" onSubmit={handleSubmit}>
+        <div className="field-group">
+          <label htmlFor="todo-title">Title</label>
+          <input
+            id="todo-title"
+            type="text"
+            placeholder="What needs doing?"
+            value={title}
+            onChange={(event) => setTitle(event.target.value)}
+          />
+        </div>
+
+        <div className="field-group">
+          <label htmlFor="todo-description">Description</label>
+          <textarea
+            id="todo-description"
+            rows={4}
+            placeholder="Add a little detail..."
+            value={description}
+            onChange={(event) => setDescription(event.target.value)}
+          />
+        </div>
+
+        <div className="form-actions">
+          {isEditing && (
+            <button type="button" onClick={onDone}>
+              Cancel
+            </button>
+          )}
+          <button type="submit" disabled={!canSave}>
+            {isEditing ? 'Update todo' : 'Add todo'}
+          </button>
+        </div>
+      </form>
+    </section>
+  )
+}
+
+const Home = () => {
+  const dispatch = useDispatch()
+  const todos = useSelector((state) => state.todo.todos)
+  const [editingId, setEditingId] = useState(null)
+
+  const editingTodo = editingId
+    ? todos.find((todo) => todo._id === editingId)
+    : undefined
+  const newestFirst = todos.slice().reverse()
 
   function handleDelete(todo) {
     if (window.confirm(`Delete "${todo.title}"? This can't be undone.`)) {
+      if (editingId === todo._id) {
+        setEditingId(null)
+      }
       dispatch(removeTodo(todo._id))
     }
   }
@@ -44,37 +108,11 @@ const Home = () => {
         <p>Add a task, then keep track of it below.</p>
       </header>
 
-      <section className="panel">
-        <h2>New todo</h2>
-
-        <form className="todo-form" onSubmit={handleSubmit}>
-          <div className="field-group">
-            <label htmlFor="todo-title">Title</label>
-            <input
-              id="todo-title"
-              type="text"
-              placeholder="What needs doing?"
-              value={title}
-              onChange={(event) => setTitle(event.target.value)}
-            />
-          </div>
-
-          <div className="field-group">
-            <label htmlFor="todo-description">Description</label>
-            <textarea
-              id="todo-description"
-              rows={4}
-              placeholder="Add a little detail..."
-              value={description}
-              onChange={(event) => setDescription(event.target.value)}
-            />
-          </div>
-
-          <button type="submit" disabled={!canSave}>
-            Add todo
-          </button>
-        </form>
-      </section>
+      <TodoEditor
+        key={editingTodo?._id ?? 'new'}
+        todo={editingTodo}
+        onDone={() => setEditingId(null)}
+      />
 
       <section className="panel">
         <h2>Your todos</h2>
@@ -90,9 +128,14 @@ const Home = () => {
                     <h3>{todo.title}</h3>
                     {todo.description && <p>{todo.description}</p>}
                   </div>
-                  <button type="button" onClick={() => handleDelete(todo)}>
-                    Delete
-                  </button>
+                  <div className="todo-actions">
+                    <button type="button" onClick={() => setEditingId(todo._id)}>
+                      Edit
+                    </button>
+                    <button type="button" onClick={() => handleDelete(todo)}>
+                      Delete
+                    </button>
+                  </div>
                 </div>
               </li>
             ))}
