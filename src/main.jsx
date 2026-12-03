@@ -10,7 +10,33 @@ createRoot(document.getElementById('root')).render(
   <StrictMode>
     <Provider store={store}>
       <App />
-      <Toaster position="bottom-right" />
+      <Toaster
+        position="bottom-right"
+        toastOptions={{
+          duration: 2600,
+          style: {
+            background: 'var(--surface)',
+            color: 'var(--ink)',
+            border: '1px solid var(--line)',
+            borderRadius: '0.75rem',
+            boxShadow: 'var(--sheet-shadow)',
+            fontSize: '0.875rem',
+            padding: '0.65rem 0.9rem',
+          },
+          success: {
+            iconTheme: {
+              primary: 'var(--accent)',
+              secondary: 'var(--surface)',
+            },
+          },
+          error: {
+            iconTheme: {
+              primary: 'var(--danger)',
+              secondary: 'var(--surface)',
+            },
+          },
+        }}
+      />
     </Provider>
   </StrictMode>,
 )

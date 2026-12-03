@@ -21,7 +21,7 @@ export const todoSlice = createSlice({
     addTodo: (state, action) => {
       state.todos.push(action.payload)
       localStorage.setItem('todos', JSON.stringify(state.todos))
-      toast.success('Todo added', { icon: '✅' })
+      toast.success('Todo saved', { icon: '✅' })
     },
     updateTodo: (state, action) => {
       const todo = action.payload
