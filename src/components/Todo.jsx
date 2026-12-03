@@ -4,14 +4,6 @@ import { useDispatch, useSelector } from 'react-redux'
 import { Link } from 'react-router-dom'
 import { removeTodo } from '../redux/todoSlice'
 import { formatDate } from '../utils/formatDate'
-import {
-  CopyIcon,
-  PencilIcon,
-  PlusIcon,
-  SearchIcon,
-  ShareIcon,
-  TrashIcon,
-} from './icons'
 
 function previewOf(description) {
   return (description ?? '').replace(/\s+/g, ' ').trim()
@@ -89,7 +81,6 @@ const Todo = () => {
           </p>
         </div>
         <Link to="/" className="btn btn-primary self-start sm:self-auto">
-          <PlusIcon />
           New todo
         </Link>
       </div>
@@ -97,14 +88,13 @@ const Todo = () => {
       {todos.length > 0 && (
         <div className="mt-8 w-full max-w-md">
           <div className="relative">
-            <SearchIcon className="pointer-events-none absolute left-4 top-1/2 size-4 -translate-y-1/2 text-muted" />
             <label htmlFor="todo-search" className="sr-only">
               Search todos
             </label>
             <input
               id="todo-search"
               type="search"
-              className="field field-search"
+              className="field"
               placeholder="Search todos"
               value={searchTerm}
               onChange={(event) => setSearchTerm(event.target.value)}
@@ -142,40 +132,29 @@ const Todo = () => {
               </div>
 
               <div className="flex items-center gap-1 sm:opacity-70 sm:transition-opacity sm:group-focus-within:opacity-100 sm:group-hover:opacity-100">
-                <Link
-                  to={`/?todoId=${todo._id}`}
-                  className="icon-btn"
-                  title="Edit todo"
-                  aria-label={`Edit ${todo.title || 'untitled todo'}`}
-                >
-                  <PencilIcon />
+                <Link to={`/?todoId=${todo._id}`} className="btn btn-quiet">
+                  Edit
                 </Link>
                 <button
                   type="button"
-                  className="icon-btn"
-                  title="Copy details"
-                  aria-label={`Copy ${todo.title || 'untitled todo'}`}
+                  className="btn btn-quiet"
                   onClick={() => handleCopy(todo)}
                 >
-                  <CopyIcon />
+                  Copy
                 </button>
                 <button
                   type="button"
-                  className="icon-btn"
-                  title="Share todo"
-                  aria-label={`Share ${todo.title || 'untitled todo'}`}
+                  className="btn btn-quiet"
                   onClick={() => handleShare(todo)}
                 >
-                  <ShareIcon />
+                  Share
                 </button>
                 <button
                   type="button"
-                  className="icon-btn icon-btn-danger"
-                  title="Delete todo"
-                  aria-label={`Delete ${todo.title || 'untitled todo'}`}
+                  className="btn btn-quiet"
                   onClick={() => handleDelete(todo)}
                 >
-                  <TrashIcon />
+                  Delete
                 </button>
               </div>
             </article>
@@ -188,7 +167,6 @@ const Todo = () => {
             Add a task and it will show up here.
           </p>
           <Link to="/" className="btn btn-primary mt-6">
-            <PlusIcon />
             Write your first todo
           </Link>
         </div>

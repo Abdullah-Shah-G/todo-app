@@ -2,7 +2,6 @@ import { useState } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import { Link, useSearchParams } from 'react-router-dom'
 import { addTodo, updateTodo } from '../redux/todoSlice'
-import { PencilIcon, PlusIcon } from './icons'
 
 const Editor = ({ todo, requestedTodoId, onDone }) => {
   const dispatch = useDispatch()
@@ -91,7 +90,6 @@ const Editor = ({ todo, requestedTodoId, onDone }) => {
               </button>
             )}
             <button type="submit" className="btn btn-primary" disabled={!canSave}>
-              {isEditing ? <PencilIcon /> : <PlusIcon />}
               {isEditing ? 'Update todo' : 'Save todo'}
             </button>
           </div>
