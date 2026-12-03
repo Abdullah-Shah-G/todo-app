@@ -1,7 +1,7 @@
 import { createSlice } from '@reduxjs/toolkit'
 import toast from 'react-hot-toast'
 
-// Load once at startup, same pattern as the paste app.
+// Define the initial state
 const initialState = {
   todos: (() => {
     try {
@@ -11,7 +11,7 @@ const initialState = {
       console.error('Error parsing todos:', error)
       return []
     }
-  })(),
+  })()
 }
 
 export const todoSlice = createSlice({
@@ -19,9 +19,10 @@ export const todoSlice = createSlice({
   initialState,
   reducers: {
     addTodo: (state, action) => {
-      state.todos.push(action.payload)
+      const todo = action.payload
+      state.todos.push(todo)
       localStorage.setItem('todos', JSON.stringify(state.todos))
-      toast.success('Todo saved', { icon: '✅' })
+      toast.success('Todo saved')
     },
     updateTodo: (state, action) => {
       const todo = action.payload
@@ -29,8 +30,12 @@ export const todoSlice = createSlice({
       if (index >= 0) {
         state.todos[index] = todo
         localStorage.setItem('todos', JSON.stringify(state.todos))
-        toast.success('Todo updated', { icon: '✅' })
+        toast.success('Todo updated')
       }
+    },
+    resetAllTodos: (state) => {
+      state.todos = []
+      localStorage.removeItem('todos')
     },
     removeTodo: (state, action) => {
       const todoId = action.payload
@@ -38,12 +43,13 @@ export const todoSlice = createSlice({
       if (index >= 0) {
         state.todos.splice(index, 1)
         localStorage.setItem('todos', JSON.stringify(state.todos))
-        toast.success('Todo deleted', { icon: '🗑️' })
+        toast.success('Todo deleted')
       }
     },
   },
 })
 
-export const { addTodo, updateTodo, removeTodo } = todoSlice.actions
+// Export action creators
+export const { addTodo, updateTodo, resetAllTodos, removeTodo } = todoSlice.actions
 
 export default todoSlice.reducer

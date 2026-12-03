@@ -119,7 +119,7 @@ const Home = () => {
         <h1 className="font-display text-[40px] leading-[0.98] tracking-[-0.02em] sm:text-5xl lg:text-6xl">
           {editingTodo
             ? "Edit it until it's right."
-            : 'One less thing to remember.'}
+            : "Keep what you'd otherwise lose."}
         </h1>
         <p className="mt-5 max-w-sm text-[15px] leading-7 text-muted">
           {editingTodo
@@ -130,13 +130,13 @@ const Home = () => {
         <div className="mt-8 border-t border-line pt-5">
           <p className="text-sm text-muted">
             <span className="font-semibold text-ink">{allTodos.length}</span>{' '}
-            {allTodos.length === 1 ? 'todo' : 'todos'} in your list
+            {allTodos.length === 1 ? 'todo' : 'todos'} in your library
           </p>
           <Link
             to="/todos"
             className="mt-2 inline-flex text-sm font-semibold text-accent transition-colors hover:text-accent-strong"
           >
-            Open the list
+            Open the library
           </Link>
         </div>
       </section>

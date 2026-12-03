@@ -17,7 +17,7 @@ function previewOf(description) {
   return (description ?? '').replace(/\s+/g, ' ').trim()
 }
 
-const TodoLibrary = () => {
+const Todo = () => {
   const todos = useSelector((state) => state.todo.todos)
   const dispatch = useDispatch()
   const [searchTerm, setSearchTerm] = useState('')
@@ -211,4 +211,4 @@ const TodoLibrary = () => {
   )
 }
 
-export default TodoLibrary
+export default Todo
